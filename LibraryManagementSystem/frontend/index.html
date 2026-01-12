@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library Management System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📚 Library Management System</h1>
+      <p class="subtitle">Organize and manage your book collection</p>
+    </header>
+
+    <!-- ADD BOOK FORM -->
+    <section class="form-section">
+      <div class="form-container">
+        <h2>Add New Book</h2>
+        <div class="form-grid">
+          <div class="input-group">
+            <label for="title">Title</label>
+            <input id="title" placeholder="Enter book title" />
+          </div>
+          
+          <div class="input-group">
+            <label for="author">Author</label>
+            <input id="author" placeholder="Enter author name" />
+          </div>
+          
+          <div class="input-group">
+            <label for="category">Category</label>
+            <input id="category" placeholder="Enter category" />
+          </div>
+          
+          <div class="input-group">
+            <label for="isbn">ISBN</label>
+            <input id="isbn" placeholder="Enter ISBN number" />
+          </div>
+          
+          <div class="input-group">
+            <label for="copies">Copies</label>
+            <input id="copies" type="number" placeholder="Number of copies" min="1" />
+          </div>
+          
+          <div class="input-group">
+            <label for="publisher">Publisher</label>
+            <input id="publisher" placeholder="Enter publisher" />
+          </div>
+          
+          <div class="input-group">
+            <label for="year">Year</label>
+            <input id="year" type="number" placeholder="Publication year" min="1800" max="2025" />
+          </div>
+        </div>
+        
+        <button onclick="addBook()" class="btn-primary">
+          <span>➕</span> Add Book
+        </button>
+      </div>
+    </section>
+
+    <!-- BOOK LIST -->
+    <section class="table-section">
+      <div class="table-container">
+        <div class="table-header">
+          <h2>Book Collection</h2>
+          <div class="table-info">
+            <span id="bookCount">0 books</span>
+          </div>
+        </div>
+        
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Category</th>
+                <th>ISBN</th>
+                <th>Copies</th>
+                <th>Publisher</th>
+                <th>Year</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="bookTable">
+              <tr class="empty-row">
+                <td colspan="8">
+                  <div class="empty-state">
+                    <div class="empty-icon">📚</div>
+                    <p>No books in your library yet</p>
+                    <p class="empty-subtext">Start by adding your first book above</p>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
